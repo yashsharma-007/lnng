@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="L&G Systems - Leading manufacturer of Geysers Elements, Emulsion Rods, and Industrial Tubular Heaters. Based in Nalagarh, Solan, HP. Quality heating solutions since establishment." />
+  <title>L&G Systems | About Us</title>
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --primary-dark: #1b2838;
+      --accent: #ffa500;
+      --accent-light: #ffb84d;
+      --bg-light: #f8fafc;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #ffffff;
+      --card-hover: #f1f5f9;
+      --border-light: #e2e8f0;
+      --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-large: 0 10px 25px rgba(0, 0, 0, 0.15);
+      --gradient-accent: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    }
+
+    /* Base Reset */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Animated background elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(27, 40, 56, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* About Hero Section */
+    .about-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #2c3e50 100%);
+      color: white;
+      padding: 6rem 1rem 4rem 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* About Hero Typography */
+    .about-hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s ease-out;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .about-hero p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      animation: fadeInUp 1s ease-out 0.3s both;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* About Section */
+    .about-section {
+      max-width: 1200px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-large);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      margin: -2rem auto 4rem auto;
+      position: relative;
+      z-index: 3;
+      color: var(--text);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Headings & paragraphs inside about-section */
+    .about-section h2 {
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .about-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-accent);
+      border-radius: 2px;
+    }
+
+    .about-section p {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+    }
+
+    /* Values Grid */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .value-card {
+      background: var(--card-hover);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-light);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-large);
+      border-color: var(--accent);
+    }
+
+    .value-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    
+    .value-card p {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-hero {
+        padding: 4rem 1rem 3rem 1rem;
+      }
+      
+      .about-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .about-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .about-section {
+        max-width: 95vw;
+        margin: -1.5rem auto 3rem auto;
+        padding: 3rem 2rem;
+      }
+      
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .about-section h2 {
+        font-size: 1.8rem;
+      }
+      
+      .about-section p {
+        font-size: 1.1rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .about-hero {
+        padding: 3rem 1rem 2rem 1rem;
+      }
+      
+      .about-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .about-hero p {
+        font-size: 1.1rem;
+      }
+      
+      .about-section {
+        margin: -1rem auto 2rem auto;
+        padding: 2rem 1.5rem;
+      }
+      
+      .about-section h2 {
+        font-size: 1.6rem;
+      }
+      
+      .about-section p {
+        font-size: 1rem;
+      }
+      
+      .value-card {
+        padding: 1.5rem;
+      }
+      
+      .value-card h3 {
+        font-size: 1.2rem;
+      }
+    }
+
+
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Hero Section with welcoming message -->
+  <section class="about-hero">
+    <h1>About L and G Systems</h1>
+    <p>Precision Manufacturing | Quality Excellence | Trusted Solutions</p>
+  </section>
+
+  <!-- Content Section -->
+  <section class="about-section">
+    <h2>Who We Are</h2>
+    <p>
+      L&G Systems is a trusted manufacturer specializing in high-quality heating elements and industrial components. 
+      Based in Nalagarh, Solan, Himachal Pradesh, we have established ourselves as a reliable partner for businesses 
+      requiring precision-engineered heating solutions. Our expertise spans across geyser heating elements, emulsion rods, 
+      and industrial tubular heaters, serving both domestic and commercial markets.
+    </p>
+
+    <h2>Our Products</h2>
+    <p>
+      We manufacture a comprehensive range of heating solutions including Copper Heating Elements, Immersion Heating Elements, 
+      and Cup Type Geyser Heating Elements. Our products are designed to meet the highest standards of quality, durability, 
+      and performance, ensuring optimal thermal efficiency for water heaters, geysers, boilers, and industrial heating systems.
+    </p>
+
+    <h2>Our Mission</h2>
+    <p>
+      To deliver innovative and reliable heating solutions that exceed customer expectations while maintaining the highest 
+      standards of quality and service. We are committed to providing cost-effective, energy-efficient products that 
+      contribute to our clients' success.
+    </p>
+
+    <h2>Our Vision</h2>
+    <p>
+      To be recognized as a leading manufacturer of heating elements in India, known for our commitment to quality, 
+      customer satisfaction, and continuous innovation in industrial heating technology.
+    </p>
+
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Quality Excellence</h3>
+        <p>Rigorous quality control processes ensuring every product meets the highest standards of durability and performance.</p>
+      </div>
+      <div class="value-card">
+        <h3>Customer Commitment</h3>
+        <p>Dedicated to understanding and fulfilling our clients' unique requirements with personalized service and support.</p>
+      </div>
+      <div class="value-card">
+        <h3>Reliability</h3>
+        <p>Consistent delivery of products that perform reliably under demanding industrial conditions.</p>
+      </div>
+      <div class="value-card">
+        <h3>Innovation</h3>
+        <p>Continuous improvement in manufacturing processes and product design to stay ahead of industry needs.</p>
+      </div>
+      <div class="value-card">
+        <h3>Integrity</h3>
+        <p>Transparent business practices, honest communication, and ethical conduct in all our operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script>
+    // Load navbar and footer dynamically exactly like other pages
+    function includeHTML(id, file, callback) {
+      fetch(file)
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById(id).innerHTML = html;
+          if (callback) callback();
+        });
+    }
+    includeHTML('navbar', 'navbar.html', function() {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const sidebar = document.getElementById('sidebar');
+      const closeSidebar = document.getElementById('closeSidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+      closeSidebar.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+      sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+    });
+    includeHTML('footer', 'footer.html');
+  </script>
+</body>
+</html>

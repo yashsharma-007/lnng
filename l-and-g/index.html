@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="L&G Systems - Leading manufacturer of Geysers Elements, Emulsion Rods, and Industrial Tubular Heaters. Quality heating solutions for water heaters, geysers, and industrial applications. Based in Nalagarh, Solan, HP." />
+  <meta name="keywords" content="heating elements, geyser elements, industrial heaters, tubular heaters, copper heating elements, immersion heaters, Nalagarh, Solan, HP" />
+  <title>L&G Systems | Industrial Heating Solutions</title>
+  <!-- CSS for navbar, footer, main content -->
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <style>
+    :root {
+      --primary-dark: #1b2838;
+      --accent: #ffa500;
+      --accent-light: #ffb84d;
+      --bg-light: #f8fafc;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #ffffff;
+      --card-hover: #f1f5f9;
+      --border-light: #e2e8f0;
+      --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-large: 0 10px 25px rgba(0, 0, 0, 0.15);
+      --gradient-accent: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+      width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Animated background elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(27, 40, 56, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #2c3e50 100%);
+      background-image: url('src/8.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(27, 40, 56, 0.75) 0%, rgba(44, 62, 80, 0.75) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      padding: 0 2rem;
+      z-index: 2;
+      position: relative;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-content p.subtitle {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      opacity: 0.95;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+    }
+
+    /* Carousel Section */
+    .banner-carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--card-bg);
+      padding: 4rem 0;
+      margin: 2rem 0;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .carousel-img {
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: var(--shadow-large);
+      user-select: none;
+      transition: all 0.4s ease;
+      opacity: 1;
+      transform: scale(1);
+      z-index: 5;
+    }
+
+    .center-img {
+      width: 600px;
+      height: 400px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+    
+    .side-img {
+      width: 350px;
+      height: 233px;
+      opacity: 0.6;
+      cursor: pointer;
+      z-index: 5;
+      transform: scale(0.9);
+    }
+    
+    .side-img:hover { 
+      opacity: 0.8; 
+      transform: scale(0.95);
+    }
+    
+    .carousel-img.outgoing { 
+      opacity: 0; 
+      transform: scale(0.95); 
+      z-index: 1; 
+    }
+    
+    .carousel-img.incoming { 
+      opacity: 1; 
+      transform: scale(1.02); 
+      z-index: 20; 
+    }
+
+    /* Content Sections */
+    .content-section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-accent);
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .featured-products {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .product-item {
+      background: var(--card-hover);
+      padding: 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-light);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-large);
+      border-color: var(--accent);
+    }
+
+    .product-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      background: white;
+      padding: 1rem;
+    }
+
+    .product-item h3 { 
+      margin: 1rem 0 0.5rem 0; 
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .product-item p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .industries-served {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+    }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .industry-item {
+      background: var(--card-hover);
+      padding: 1.5rem 1rem;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-light);
+    }
+
+    .industry-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-medium);
+      border-color: var(--accent);
+    }
+
+    .industry-item h3 {
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .testimonials {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .testimonials::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 4rem;
+      color: var(--accent);
+      font-family: serif;
+    }
+
+    .testimonials blockquote {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .testimonials cite { 
+      display: block; 
+      margin-top: 1rem; 
+      font-size: 1rem; 
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .certifications { 
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+    }
+
+    .cert-logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .cert-item {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 16px;
+      background: var(--card-hover);
+      transition: all 0.3s ease;
+    }
+
+    .cert-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .cert-logos img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: white;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-item h4 {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    .cta {
+      text-align: center;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .cta h2 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .cta button {
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .cta button:hover::before {
+      left: 100%;
+    }
+
+    .cta button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 165, 0, 0.3);
+    }
+
+    /* Professional Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle hover effects */
+    .product-item {
+      transition: all 0.2s ease;
+    }
+
+    .product-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-item img {
+      transition: transform 0.3s ease;
+    }
+
+    .product-item:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      
+      .carousel-wrapper {
+        gap: 1.5rem;
+      }
+      
+      .center-img {
+        width: 500px;
+        height: 320px;
+      }
+      
+      .side-img {
+        width: 300px;
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .carousel-wrapper {
+        gap: 1rem;
+      }
+      
+      .center-img {
+        width: 400px;
+        height: 250px;
+      }
+      
+      .side-img {
+        width: 200px;
+        height: 130px;
+      }
+      
+      .product-list {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      
+      .industries-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-section {
+        min-height: 60vh;
+        padding: 2rem 0;
+      }
+      
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-content p {
+        font-size: 1rem;
+      }
+      
+      .hero-cta {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+      
+      .carousel-wrapper {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0;
+      }
+      
+      .carousel-img {
+        display: none;
+      }
+      
+      .center-img {
+        display: block;
+        width: 90vw;
+        height: 50vw;
+        max-height: 300px;
+        margin: 0 auto;
+        border-radius: 20px;
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: var(--shadow-large);
+      }
+      
+      .side-img {
+        display: none !important;
+      }
+      
+      .content-section {
+        margin: 2rem auto;
+        padding: 0 0.5rem;
+      }
+      
+      .featured-products,
+      .industries-served,
+      .certifications,
+      .cta,
+      .testimonials {
+        padding: 2rem 1rem;
+      }
+      
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .section-header p {
+        font-size: 1rem;
+      }
+      
+      .product-list {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .industries-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .cert-logos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      
+      .cta h2 {
+        font-size: 1.8rem;
+      }
+      
+      .cta p {
+        font-size: 1rem;
+      }
+      
+      .cta button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* Ultra-wide screens */
+    @media (min-width: 1920px) {
+      .hero-section {
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      
+      .content-section {
+        max-width: 1600px;
+      }
+    }
+
+    /* High DPI displays */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .carousel-img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+
+    /* Landscape orientation on mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero-section {
+        min-height: 100vh;
+        padding: 1rem 0;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar will be loaded here -->
+  <div id="navbar"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to L&G Systems</h1>
+      <p>Manufacturer of Geysers Elements, Emulsion Rods & Industrial Tubular Heaters</p>
+      <p class="subtitle">Delivering precision heating solutions that power excellence</p>
+      <a href="#products" class="hero-cta">Explore Our Products</a>
+    </div>
+  </section>
+
+  <!-- Banner Carousel -->
+  <section class="banner-carousel">
+    <div class="carousel-wrapper">
+      <img id="left-img" class="carousel-img side-img" src="" alt="Previous Image" />
+      <img id="center-img" class="carousel-img center-img" src="" alt="Current Image" />
+      <img id="right-img" class="carousel-img side-img" src="" alt="Next Image" />
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="content-section">
+    <div class="featured-products">
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <p>Discover our range of precision industrial heating solutions</p>
+      </div>
+      <div class="product-list">
+        <div class="product-item" onclick="window.location.href='product-detail.html?id=copper-heating-element'">
+          <img src="src/1.jpeg" alt="Copper Heating Element" />
+          <h3>Copper Heating Element</h3>
+          <p>High-Efficiency Copper Heating Element for Reliable Thermal Performance.</p>
+        </div>
+        <div class="product-item" onclick="window.location.href='product-detail.html?id=immersion-heating-element'">
+          <img src="src/2.jpeg" alt="Immersion Heating Element" />
+          <h3>Immersion Heating Element</h3>
+          <p>Durable Immersion Heating Element for Direct Liquid Heating.</p>
+        </div>
+        <div class="product-item" onclick="window.location.href='product-detail.html?id=cup-type-geyser-heating-element'">
+          <img src="src/3.jpeg" alt="Cup Type Geyser Heating Element" />
+          <h3>Cup Type Geyser Heating Element</h3>
+          <p>Compact Cup Type Heating Element for Geysers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Description -->
+  <section class="content-section">
+    <div class="company-description" style="background: var(--card-bg); border-radius: 24px; padding: 3rem; box-shadow: var(--shadow-medium); border: 1px solid var(--border-light);">
+      <div class="section-header">
+        <h2>About L&G Systems</h2>
+        <p>Your Trusted Partner in Industrial Heating Solutions</p>
+      </div>
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem;">
+          L&G Systems is a leading manufacturer of high-quality heating elements and industrial components, 
+          specializing in Geysers Elements, Emulsion Rods, and Industrial Tubular Heaters. Based in Nalagarh, 
+          Solan, Himachal Pradesh, we combine precision engineering with reliable manufacturing to deliver 
+          products that meet the highest standards of quality and performance.
+        </p>
+        <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-light);">
+          Our comprehensive range of heating solutions serves both domestic and industrial markets, 
+          ensuring optimal thermal efficiency for water heaters, geysers, boilers, and various industrial 
+          heating applications. With a commitment to excellence and customer satisfaction, we continue 
+          to be a trusted partner for businesses across India.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Served -->
+  <section class="content-section">
+    <div class="industries-served">
+      <div class="section-header">
+        <h2>Industries We Serve</h2>
+        <p>Providing heating solutions across diverse industrial sectors</p>
+      </div>
+      <div class="industries-grid">
+        <div class="industry-item">
+          <h3>Water Heater Manufacturing</h3>
+          <p>Heating elements for domestic and commercial water heaters</p>
+        </div>
+        <div class="industry-item">
+          <h3>Geyser Production</h3>
+          <p>Specialized elements for geyser and storage heater applications</p>
+        </div>
+        <div class="industry-item">
+          <h3>Boiler Systems</h3>
+          <p>Industrial heating solutions for boiler and steam generation</p>
+        </div>
+        <div class="industry-item">
+          <h3>Industrial Heating</h3>
+          <p>Tubular heaters for various industrial processes</p>
+        </div>
+        <div class="industry-item">
+          <h3>Custom Applications</h3>
+          <p>Tailored heating solutions for specific requirements</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  
+
+  
+
+  <!-- Call to Action -->
+  <section class="content-section">
+    <div class="cta">
+      <h2>Ready to Find the Perfect Heating Solution?</h2>
+      <p>Contact L&G Systems to discuss your heating element requirements. Our team is ready to help you find the ideal solution for your application.</p>
+      <button onclick="window.location='./contact.html'">Get in Touch</button>
+    </div>
+  </section>
+
+  <!-- Footer will be loaded here -->
+  <div id="footer"></div>
+
+  <!-- JS for navbar/footer includes and sidebar burger logic -->
+  <script>
+    // Dynamic HTML includes for static sites
+    function includeHTML(id, file, callback) {
+      fetch(file)
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById(id).innerHTML = html;
+          if (callback) callback();
+        });
+    }
+    includeHTML('navbar', 'navbar.html', function() {
+      // Burger menu logic after navbar loads
+      const burgerBtn = document.getElementById('burgerBtn');
+      const sidebar = document.getElementById('sidebar');
+      const closeSidebar = document.getElementById('closeSidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+      closeSidebar.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+      sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+    });
+    includeHTML('footer', 'footer.html');
+
+    // Carousel logic unchanged
+    const images = [
+      'src/51.png',
+      'src/52.png',
+      'src/53.png',
+    ];
+    let currentIndex = 0;
+    const leftImg = document.getElementById('left-img');
+    const centerImg = document.getElementById('center-img');
+    const rightImg = document.getElementById('right-img');
+    function setImgDisplay(index, element, extraClass = '') {
+      element.className = 'carousel-img ' + extraClass;
+      element.style.opacity = '1';
+      element.style.transform = '';
+      element.src = images[index];
+    }
+    function updateImages() {
+      const total = images.length;
+      const leftIndex = (currentIndex - 1 + total) % total;
+      const rightIndex = (currentIndex + 1) % total;
+      if (window.innerWidth <= 768) {
+        setImgDisplay(currentIndex, centerImg, 'center-img');
+        leftImg.style.display = 'none';
+        rightImg.style.display = 'none';
+      } else {
+        leftImg.style.display = '';
+        rightImg.style.display = '';
+        setImgDisplay(leftIndex, leftImg, 'side-img');
+        setImgDisplay(currentIndex, centerImg, 'center-img');
+        setImgDisplay(rightIndex, rightImg, 'side-img');
+      }
+    }
+    function transitionToNext() {
+      centerImg.classList.add('outgoing');
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateImages();
+        centerImg.classList.add('incoming');
+        setTimeout(() => {
+          centerImg.classList.remove('outgoing');
+          centerImg.classList.remove('incoming');
+        }, 400);
+      }, 300);
+    }
+    updateImages();
+    let carouselInterval = setInterval(transitionToNext, 5000);
+    window.addEventListener('resize', updateImages);
+  </script>
+</body>
+</html>

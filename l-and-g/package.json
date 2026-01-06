@@ -1,0 +1,30 @@
+{
+  "name": "l-and-g-systems",
+  "version": "1.0.0",
+  "description": "L&G Systems - Industrial Heating Solutions Website",
+  "main": "index.html",
+  "scripts": {
+    
+    "start": "npx http-server . -p 3000 -o",
+    "build": "echo 'Static website - no build process needed'",
+    "deploy": "echo 'Ready for deployment to any static hosting service'",
+    "serve": "npx http-server . -p 8080",
+    "dev": "npx live-server . --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "industrial",
+    "heating",
+    "solutions",
+    "manufacturing",
+    "equipment"
+  ],
+  "author": "L&G Systems",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
